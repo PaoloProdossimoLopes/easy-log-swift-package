@@ -3,6 +3,7 @@
 import PackageDescription
 
 let swiftSettings = [SwiftSetting.enableUpcomingFeature("ApproachableConcurrency")]
+let easyMock = Target.Dependency.product(name: "EasyMock", package: "easy-mock-swift-package")
 let package = Package(
     name: "EasyLog",
     platforms: [
@@ -14,21 +15,22 @@ let package = Package(
         .library(name: "EasyPostHogLog", targets: ["EasyPostHogLog"])
     ],
     dependencies: [
+        .package(url: "https://github.com/PaoloProdossimoLopes/easy-mock-swift-package.git", from: "0.2.0"),
         .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.5.10", traits: [])
     ],
     targets: [
         .target(name: "EasyLog", swiftSettings: swiftSettings),
-        .testTarget(name: "EasyLogTests", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
+        .testTarget(name: "EasyLogTests", dependencies: ["EasyLog", easyMock], swiftSettings: swiftSettings),
 
         .target(name: "EasySharedLog", swiftSettings: swiftSettings),
-        .testTarget(name: "EasySharedLogTests", dependencies: ["EasySharedLog"], swiftSettings: swiftSettings),
+        .testTarget(name: "EasySharedLogTests", dependencies: ["EasySharedLog", easyMock], swiftSettings: swiftSettings),
 
         .target(
             name: "EasyConsoleLog",
             dependencies: ["EasyLog", "EasySharedLog"],
             swiftSettings: swiftSettings
         ),
-        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog"], swiftSettings: swiftSettings),
+        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog", easyMock], swiftSettings: swiftSettings),
 
         .target(
             name: "EasyPostHogLog",
@@ -41,7 +43,7 @@ let package = Package(
         ),
         .testTarget(
             name: "EasyPostHogLogTests",
-            dependencies: ["EasyPostHogLog"],
+            dependencies: ["EasyPostHogLog", easyMock],
             swiftSettings: swiftSettings
         )
     ]
