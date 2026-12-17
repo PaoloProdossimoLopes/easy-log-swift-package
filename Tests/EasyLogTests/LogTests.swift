@@ -28,6 +28,10 @@ private final class LogSpy: Log {
     var infoMessages: [String] = []
     var errorMessages: [String] = []
 
+    func setDefaultAttributes(_ attributes: [String: any Sendable]) {
+        Issue.record("Unexpected configuration change")
+    }
+
     func info(_ message: String, attributes: [String: Any]?) {
         #expect(attributes == nil)
         infoMessages.append(message)
