@@ -10,13 +10,28 @@ let package = Package(
     ],
     products: [
         .library(name: "EasyLog", targets: ["EasyLog"]),
-        .library(name: "EasyConsoleLog", targets: ["EasyConsoleLog"])
+        .library(name: "EasyConsoleLog", targets: ["EasyConsoleLog"]),
+        .library(name: "EasyPostHogLog", targets: ["EasyPostHogLog"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.5.10", traits: [])
     ],
     targets: [
         .target(name: "EasyLog", swiftSettings: swiftSettings),
         .testTarget(name: "EasyLogTests", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
 
         .target(name: "EasyConsoleLog", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
-        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog"], swiftSettings: swiftSettings)
+        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog"], swiftSettings: swiftSettings),
+
+        .target(
+            name: "EasyPostHogLog",
+            dependencies: ["EasyLog", .product(name: "PostHog", package: "posthog-ios")],
+            swiftSettings: swiftSettings
+        ),
+        .testTarget(
+            name: "EasyPostHogLogTests",
+            dependencies: ["EasyPostHogLog"],
+            swiftSettings: swiftSettings
+        )
     ]
 )
