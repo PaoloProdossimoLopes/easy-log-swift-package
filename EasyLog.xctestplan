@@ -18,6 +18,11 @@
           "containerPath": "container:",
           "identifier": "EasyConsoleLog",
           "name": "EasyConsoleLog"
+        },
+        {
+          "containerPath": "container:",
+          "identifier": "EasyPostHogLog",
+          "name": "EasyPostHogLog"
         }
       ]
     },
@@ -36,6 +41,13 @@
         "containerPath": "container:",
         "identifier": "EasyConsoleLogTests",
         "name": "EasyConsoleLogTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "EasyPostHogLogTests",
+        "name": "EasyPostHogLogTests"
       }
     }
   ],

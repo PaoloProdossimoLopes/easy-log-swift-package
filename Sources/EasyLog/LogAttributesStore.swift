@@ -8,9 +8,10 @@ package final class LogAttributesStore: @unchecked Sendable {
     package init() {}
 
     package func replace(with attributes: [String: any Sendable]) {
-        lock.withLock {
-            defaults = attributes
-        }
+        // A released value can log from deinit. Release it after unlocking.
+        var previous = attributes
+        lock.withLock { swap(&defaults, &previous) }
+        withExtendedLifetime(previous) {}
     }
 
     package func merged(with attributes: [String: Any]?) -> [String: Any]? {

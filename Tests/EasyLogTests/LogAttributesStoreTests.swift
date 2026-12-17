@@ -44,6 +44,19 @@ struct LogAttributesStoreTests {
     }
 
     @Test
+    func `should allow a released attribute to read the new defaults`() async {
+        await confirmation { released in
+            let sut = LogAttributesStore()
+            sut.replace(with: ["value": AttributeOnRelease {
+                #expect(sut.merged(with: nil) as? [String: String] == ["app": "Shop"])
+                released()
+            }])
+
+            sut.replace(with: ["app": "Shop"])
+        }
+    }
+
+    @Test
     func `should read complete snapshots during concurrent replacements`() {
         let sut = LogAttributesStore()
 
@@ -56,5 +69,17 @@ struct LogAttributesStoreTests {
             #expect(record?["first"] == record?["second"])
             #expect(record?["index"] == index)
         }
+    }
+}
+
+private final class AttributeOnRelease: Sendable {
+    let onRelease: @Sendable () -> Void
+
+    init(onRelease: @escaping @Sendable () -> Void) {
+        self.onRelease = onRelease
+    }
+
+    deinit {
+        onRelease()
     }
 }
