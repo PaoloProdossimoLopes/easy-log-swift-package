@@ -1,5 +1,5 @@
 import Dispatch
-import EasyLog
+import EasySharedLog
 import Testing
 
 @Suite("LogAttributesStore")

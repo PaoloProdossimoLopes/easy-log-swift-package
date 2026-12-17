@@ -16,6 +16,11 @@
         },
         {
           "containerPath": "container:",
+          "identifier": "EasySharedLog",
+          "name": "EasySharedLog"
+        },
+        {
+          "containerPath": "container:",
           "identifier": "EasyConsoleLog",
           "name": "EasyConsoleLog"
         },
@@ -34,6 +39,13 @@
         "containerPath": "container:",
         "identifier": "EasyLogTests",
         "name": "EasyLogTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "EasySharedLogTests",
+        "name": "EasySharedLogTests"
       }
     },
     {

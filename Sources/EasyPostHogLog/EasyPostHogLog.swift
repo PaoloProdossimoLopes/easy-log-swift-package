@@ -1,4 +1,5 @@
 @_exported import EasyLog
+internal import EasySharedLog
 import PostHog
 
 /// Sends structured records to PostHog Logs using the app's shared SDK.
