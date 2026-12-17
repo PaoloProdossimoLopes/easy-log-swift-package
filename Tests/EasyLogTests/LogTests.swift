@@ -5,40 +5,25 @@ import Testing
 struct LogTests {
     @Test
     func `should forward info without additional attributes`() {
-        let sut = LogSpy()
+        let sut = LogDouble()
 
         sut.info("Checkout started")
 
-        #expect(sut.infoMessages == ["Checkout started"])
-        #expect(sut.errorMessages.isEmpty)
+        #expect(sut.infoMock.spies.map(\.message) == ["Checkout started"])
+        #expect(sut.infoMock.spies.first?.attributes == nil)
+        #expect(!sut.errorMock.wasCalled)
+        #expect(!sut.setDefaultAttributesMock.wasCalled)
     }
 
     @Test
     func `should forward errors without additional attributes`() {
-        let sut = LogSpy()
+        let sut = LogDouble()
 
         sut.error("Payment failed")
 
-        #expect(sut.errorMessages == ["Payment failed"])
-        #expect(sut.infoMessages.isEmpty)
-    }
-}
-
-private final class LogSpy: Log {
-    var infoMessages: [String] = []
-    var errorMessages: [String] = []
-
-    func setDefaultAttributes(_ attributes: [String: any Sendable]) {
-        Issue.record("Unexpected configuration change")
-    }
-
-    func info(_ message: String, attributes: [String: Any]?) {
-        #expect(attributes == nil)
-        infoMessages.append(message)
-    }
-
-    func error(_ message: String, attributes: [String: Any]?) {
-        #expect(attributes == nil)
-        errorMessages.append(message)
+        #expect(sut.errorMock.spies.map(\.message) == ["Payment failed"])
+        #expect(sut.errorMock.spies.first?.attributes == nil)
+        #expect(!sut.infoMock.wasCalled)
+        #expect(!sut.setDefaultAttributesMock.wasCalled)
     }
 }

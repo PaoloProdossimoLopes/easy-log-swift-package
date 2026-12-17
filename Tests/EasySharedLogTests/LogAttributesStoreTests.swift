@@ -1,4 +1,5 @@
 import Dispatch
+import EasyMock
 import EasySharedLog
 import Testing
 
@@ -44,16 +45,16 @@ struct LogAttributesStoreTests {
     }
 
     @Test
-    func `should allow a released attribute to read the new defaults`() async {
-        await confirmation { released in
-            let sut = LogAttributesStore()
-            sut.replace(with: ["value": AttributeOnRelease {
-                #expect(sut.merged(with: nil) as? [String: String] == ["app": "Shop"])
-                released()
-            }])
+    func `should allow a released attribute to read the new defaults`() {
+        let sut = LogAttributesStore()
+        let onRelease = Mock<[String: String]?, Void>()
+        sut.replace(with: ["value": AttributeOnRelease {
+            onRelease.synchronize(sut.merged(with: nil) as? [String: String])
+        }])
 
-            sut.replace(with: ["app": "Shop"])
-        }
+        sut.replace(with: ["app": "Shop"])
+
+        #expect(onRelease.spies == [["app": "Shop"]])
     }
 
     @Test
