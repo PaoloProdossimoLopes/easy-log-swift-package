@@ -11,6 +11,19 @@
 /// Use nonempty messages and JSON-compatible values. Keep secrets and personal
 /// data out of both messages and attributes. Delivery depends on the destination.
 public protocol Log {
+    /// Replaces the attributes included with every subsequent record on this logger.
+    ///
+    /// Attributes supplied to `info` or `error` override matching keys for that
+    /// record only. Use separate loggers for features with different defaults.
+    ///
+    /// - Parameter attributes: JSON-compatible, sendable values. Pass `[:]` to clear.
+    ///
+    /// ```swift
+    /// log.setDefaultAttributes(["app": "Shop", "feature": "checkout"])
+    /// log.info("Checkout started")
+    /// ```
+    func setDefaultAttributes(_ attributes: [String: any Sendable])
+
     /// Records an informational message.
     ///
     /// - Parameters:
