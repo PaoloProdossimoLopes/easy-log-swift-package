@@ -9,10 +9,14 @@ let package = Package(
         .iOS(.v15), .macOS(.v12), .tvOS(.v15), .watchOS(.v10), .visionOS(.v1)
     ],
     products: [
-        .library(name: "EasyLog", targets: ["EasyLog"])
+        .library(name: "EasyLog", targets: ["EasyLog"]),
+        .library(name: "EasyConsoleLog", targets: ["EasyConsoleLog"])
     ],
     targets: [
         .target(name: "EasyLog", swiftSettings: swiftSettings),
-        .testTarget(name: "EasyLogTests", dependencies: ["EasyLog"], swiftSettings: swiftSettings)
+        .testTarget(name: "EasyLogTests", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
+
+        .target(name: "EasyConsoleLog", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
+        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog"], swiftSettings: swiftSettings)
     ]
 )
