@@ -20,12 +20,23 @@ let package = Package(
         .target(name: "EasyLog", swiftSettings: swiftSettings),
         .testTarget(name: "EasyLogTests", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
 
-        .target(name: "EasyConsoleLog", dependencies: ["EasyLog"], swiftSettings: swiftSettings),
+        .target(name: "EasySharedLog", swiftSettings: swiftSettings),
+        .testTarget(name: "EasySharedLogTests", dependencies: ["EasySharedLog"], swiftSettings: swiftSettings),
+
+        .target(
+            name: "EasyConsoleLog",
+            dependencies: ["EasyLog", "EasySharedLog"],
+            swiftSettings: swiftSettings
+        ),
         .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog"], swiftSettings: swiftSettings),
 
         .target(
             name: "EasyPostHogLog",
-            dependencies: ["EasyLog", .product(name: "PostHog", package: "posthog-ios")],
+            dependencies: [
+                "EasyLog",
+                "EasySharedLog",
+                .product(name: "PostHog", package: "posthog-ios")
+            ],
             swiftSettings: swiftSettings
         ),
         .testTarget(

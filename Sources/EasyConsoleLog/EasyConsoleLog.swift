@@ -1,4 +1,5 @@
 @_exported import EasyLog
+internal import EasySharedLog
 import Foundation
 import OSLog
 
