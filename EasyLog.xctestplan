@@ -1,0 +1,43 @@
+{
+  "configurations": [
+    {
+      "id": "44055709-8411-438D-BED1-02E14CE70D1F",
+      "name": "Test Scheme Action",
+      "options": {}
+    }
+  ],
+  "defaultOptions": {
+    "codeCoverage": {
+      "targets": [
+        {
+          "containerPath": "container:",
+          "identifier": "EasyLog",
+          "name": "EasyLog"
+        },
+        {
+          "containerPath": "container:",
+          "identifier": "EasyConsoleLog",
+          "name": "EasyConsoleLog"
+        }
+      ]
+    },
+    "testExecutionOrdering": "random"
+  },
+  "testTargets": [
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "EasyLogTests",
+        "name": "EasyLogTests"
+      }
+    },
+    {
+      "target": {
+        "containerPath": "container:",
+        "identifier": "EasyConsoleLogTests",
+        "name": "EasyConsoleLogTests"
+      }
+    }
+  ],
+  "version": 1
+}
