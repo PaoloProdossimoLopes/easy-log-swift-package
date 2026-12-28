@@ -17,7 +17,7 @@ Requiere Swift 6.4+ y iOS 15+, macOS 12+, tvOS 15+, watchOS 10+ o visionOS 1+.
 ### Xcode
 
 1. Selecciona **File → Add Package Dependencies…** y pega `https://github.com/PaoloProdossimoLopes/easy-log-swift-package.git`.
-2. En **Dependency Rule**, selecciona **Up to Next Major Version** y escribe `0.1.0`.
+2. En **Dependency Rule**, selecciona **Up to Next Major Version** y escribe `0.2.0`.
 3. Añade `EasyConsoleLog` o `EasyPostHogLog` al target de la app.
 
 ### Swift Package Manager
@@ -27,7 +27,7 @@ En `Package.swift`, añade EasyLog a la lista `dependencies` del paquete.
 ```swift
 .package(
     url: "https://github.com/PaoloProdossimoLopes/easy-log-swift-package.git",
-    from: "0.1.0"
+    from: "0.2.0"
 )
 ```
 
