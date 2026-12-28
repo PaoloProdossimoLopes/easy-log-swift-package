@@ -1,7 +1,8 @@
 import EasyLog
 import EasyMock
 
-struct LogDouble: Log {
+// Records carry `Any` attributes, but every mock guards its state with a lock.
+struct LogDouble: Log, @unchecked Sendable {
     typealias Record = (message: String, attributes: [String: Any]?)
 
     let setDefaultAttributesMock = Mock<[String: any Sendable], Void>()
