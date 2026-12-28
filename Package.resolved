@@ -1,0 +1,24 @@
+{
+  "originHash" : "6bb10f1eb754629c133fe1d266030310b56a37324f5ecfe8b69e39cdba369ddd",
+  "pins" : [
+    {
+      "identity" : "easy-mock-swift-package",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/PaoloProdossimoLopes/easy-mock-swift-package.git",
+      "state" : {
+        "revision" : "998265f224ec23287020719e795cae7909583013",
+        "version" : "0.2.0"
+      }
+    },
+    {
+      "identity" : "posthog-ios",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/PostHog/posthog-ios.git",
+      "state" : {
+        "revision" : "42bb10d1e53548c399c23a610b7b867247bef33e",
+        "version" : "4.5.10"
+      }
+    }
+  ],
+  "version" : 3
+}

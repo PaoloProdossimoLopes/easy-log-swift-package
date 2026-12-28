@@ -2,59 +2,72 @@
 
 # EasyLog
 
-EasyLog es una biblioteca de Swift en una fase inicial de desarrollo. Su única función pública, `hello()`, imprime `Hello, world!` en la salida estándar. Puedes usarla para comprobar que tu aplicación está vinculada al paquete.
+Usa la misma API de Swift para registrar mensajes y errores en la consola de Apple o en PostHog Logs.
+
+Requiere Swift 6.4+ y iOS 15+, macOS 12+, tvOS 15+, watchOS 10+ o visionOS 1+.
+
+| Producto | Función |
+| --- | --- |
+| `EasyLog` | Define el protocolo `Log` que comparten ambas integraciones. |
+| `EasyConsoleLog` | Registra mensajes en la consola mediante OSLog. |
+| `EasyPostHogLog` | Envía registros estructurados a PostHog Logs. |
+
+## Instalación
+
+### Xcode
+
+1. Selecciona **File → Add Package Dependencies…** y pega `https://github.com/PaoloProdossimoLopes/easy-log-swift-package.git`.
+2. En **Dependency Rule**, selecciona **Up to Next Major Version** y escribe `0.1.0`.
+3. Añade `EasyConsoleLog` o `EasyPostHogLog` al target de la app.
+
+### Swift Package Manager
+
+En `Package.swift`, añade EasyLog a la lista `dependencies` del paquete.
 
 ```swift
-import EasyLog
-
-hello()
-```
-
-## Instalación local
-
-Usa Swift 6.4 o posterior. El ejemplo supone que las carpetas `Example` y `easy-log-swift-package` están en el mismo directorio. Guarda el siguiente manifiesto en `Example/Package.swift`.
-
-```swift
-// swift-tools-version: 6.4
-import PackageDescription
-
-let package = Package(
-    name: "Example",
-    dependencies: [
-        .package(path: "../easy-log-swift-package")
-    ],
-    targets: [
-        .executableTarget(
-            name: "Example",
-            dependencies: [
-                .product(name: "EasyLog", package: "easy-log-swift-package")
-            ]
-        )
-    ]
+.package(
+    url: "https://github.com/PaoloProdossimoLopes/easy-log-swift-package.git",
+    from: "0.1.0"
 )
 ```
 
-Coloca el primer ejemplo en `Example/Sources/Example/main.swift`. Desde la carpeta `Example`, ejecuta el programa y comprueba que la salida sea `Hello, world!`.
+Añade el producto a la lista `dependencies` del target. Para usar PostHog, sustituye `EasyConsoleLog` por `EasyPostHogLog`.
 
-```sh
-swift run Example
+```swift
+.product(name: "EasyConsoleLog", package: "easy-log-swift-package")
 ```
 
-### Agentes de programación
+## Uso
 
-Para instalar la [guía de integración de EasyLog](../skills/easy-log-swift-package-guide/SKILL.md), ejecuta el siguiente comando desde la carpeta del proyecto consumidor con Node.js y npm instalados.
+### Consola (OSLog)
 
-```sh
-npx skills add ../easy-log-swift-package --skill easy-log-swift-package-guide
+```swift
+import EasyConsoleLog
+
+let log = EasyConsoleLog(subsystem: "com.example.app", category: "App")
+log.info("App started")
+log.error("Request failed", attributes: ["status": 500])
 ```
 
-Para instalarla manualmente, copia la [carpeta de la guía](../skills/easy-log-swift-package-guide) al directorio de skills de tu agente.
+En Consola, filtra por `subsystem` y `category`. OSLog puede ocultar el texto de los mensajes porque EasyConsoleLog los marca como privados.
+
+### PostHog Logs
+
+[Configura el SDK de PostHog](https://posthog.com/docs/libraries/ios) una vez al iniciar la app. EasyPostHogLog usa `PostHogSDK.shared`.
+
+```swift
+import EasyPostHogLog
+
+let log = EasyPostHogLog()
+log.info("App started")
+```
 
 ## Desarrollo
 
-Ejecuta estos comandos desde la raíz de EasyLog. El [flujo de trabajo de GitHub Actions](../.github/workflows/build_and_test_packages.yml) ejecuta `swift test` en las solicitudes de incorporación de cambios y en los envíos a `main` y `develop`.
+Ejecuta estos comandos en la raíz del repositorio.
 
 ```sh
 swift build
 swift test
+xcodebuild -scheme EasyLog-Package -destination 'platform=macOS' -testPlan EasyLog test
 ```

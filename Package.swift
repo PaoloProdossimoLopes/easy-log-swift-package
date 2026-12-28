@@ -1,32 +1,50 @@
 // swift-tools-version: 6.4
-// The swift-tools-version declares the minimum version of Swift required to build this package.
 
 import PackageDescription
 
+let swiftSettings = [SwiftSetting.enableUpcomingFeature("ApproachableConcurrency")]
+let easyMock = Target.Dependency.product(name: "EasyMock", package: "easy-mock-swift-package")
 let package = Package(
     name: "EasyLog",
+    platforms: [
+        .iOS(.v15), .macOS(.v12), .tvOS(.v15), .watchOS(.v10), .visionOS(.v1)
+    ],
     products: [
-        // Products define the executables and libraries a package produces, making them visible to other packages.
-        .library(
-            name: "EasyLog",
-            targets: ["EasyLog"]
-        ),
+        .library(name: "EasyLog", targets: ["EasyLog"]),
+        .library(name: "EasyConsoleLog", targets: ["EasyConsoleLog"]),
+        .library(name: "EasyPostHogLog", targets: ["EasyPostHogLog"])
+    ],
+    dependencies: [
+        .package(url: "https://github.com/PaoloProdossimoLopes/easy-mock-swift-package.git", from: "0.2.0"),
+        .package(url: "https://github.com/PostHog/posthog-ios.git", from: "4.5.10", traits: [])
     ],
     targets: [
-        // Targets are the basic building blocks of a package, defining a module or a test suite.
-        // Targets can depend on other targets in this package and products from dependencies.
+        .target(name: "EasyLog", swiftSettings: swiftSettings),
+        .testTarget(name: "EasyLogTests", dependencies: ["EasyLog", easyMock], swiftSettings: swiftSettings),
+
+        .target(name: "EasySharedLog", swiftSettings: swiftSettings),
+        .testTarget(name: "EasySharedLogTests", dependencies: ["EasySharedLog", easyMock], swiftSettings: swiftSettings),
+
         .target(
-            name: "EasyLog",
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
+            name: "EasyConsoleLog",
+            dependencies: ["EasyLog", "EasySharedLog"],
+            swiftSettings: swiftSettings
+        ),
+        .testTarget(name: "EasyConsoleLogTests", dependencies: ["EasyConsoleLog", easyMock], swiftSettings: swiftSettings),
+
+        .target(
+            name: "EasyPostHogLog",
+            dependencies: [
+                "EasyLog",
+                "EasySharedLog",
+                .product(name: "PostHog", package: "posthog-ios")
             ],
+            swiftSettings: swiftSettings
         ),
         .testTarget(
-            name: "EasyLogTests",
-            dependencies: ["EasyLog"],
-            swiftSettings: [
-                .enableUpcomingFeature("ApproachableConcurrency"),
-            ],
-        ),
+            name: "EasyPostHogLogTests",
+            dependencies: ["EasyPostHogLog", easyMock],
+            swiftSettings: swiftSettings
+        )
     ]
 )
