@@ -31,7 +31,8 @@ Keep any optional traits the app already needs.
 
 ## Inject the logger
 
-In a feature such as `Checkout`, accept `any Log`.
+In a feature such as `Checkout`, accept `any Log`. `Log` refines `Sendable`, so
+custom loggers must protect any mutable state.
 
 ```swift
 import EasyLog
@@ -107,19 +108,28 @@ entries. PostHog receives the original message and merged attributes via
 Build the consuming target using only public imports. In Console, include info
 messages and filter by subsystem and category. Private text can be hidden.
 For PostHog, verify the app calls setup once. Do not send test data to a live
-project. Use this in-memory example in a single-threaded test executable that
-links `Checkout` and `EasyLog`.
+project. Use this in-memory example in a test executable that links `Checkout`
+and `EasyLog`. The lock protects all mutable state, which is what makes
+`@unchecked Sendable` valid here.
 
 ```swift
 import Checkout
 import EasyLog
+import Foundation
 
-final class RecordingLog: Log {
+final class RecordingLog: Log, @unchecked Sendable {
+    typealias Record = (level: String, message: String, attributes: [String: Any])
+
+    private let lock = NSLock()
     private var defaults: [String: any Sendable] = [:]
-    private(set) var records: [(level: String, message: String, attributes: [String: Any])] = []
+    private var storage: [Record] = []
+
+    var records: [Record] {
+        lock.withLock { storage }
+    }
 
     func setDefaultAttributes(_ attributes: [String: any Sendable]) {
-        defaults = attributes
+        lock.withLock { defaults = attributes }
     }
 
     func info(_ message: String, attributes: [String: Any]?) {
@@ -131,9 +141,11 @@ final class RecordingLog: Log {
     }
 
     private func append(_ level: String, _ message: String, _ attributes: [String: Any]?) {
-        var merged: [String: Any] = defaults
-        merged.merge(attributes ?? [:]) { _, value in value }
-        records.append((level, message, merged))
+        lock.withLock {
+            var merged: [String: Any] = defaults
+            merged.merge(attributes ?? [:]) { _, value in value }
+            storage.append((level, message, merged))
+        }
     }
 }
 

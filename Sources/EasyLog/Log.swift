@@ -10,7 +10,10 @@
 ///
 /// Use nonempty messages and JSON-compatible values. Keep secrets and personal
 /// data out of both messages and attributes. Delivery depends on the destination.
-public protocol Log {
+///
+/// Conforming types must be `Sendable`, so a logger can be shared across
+/// concurrency domains. Protect any mutable state they hold.
+public protocol Log: Sendable {
     /// Replaces the attributes included with every subsequent record on this logger.
     ///
     /// Attributes supplied to `info` or `error` override matching keys for that
